@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みもLAB</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+</head>
+
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>みもLAB</h1>
+    </header>
+
+    <div class="weather-card">
+
+      <div class="weather-main">
+        <div id="weatherIcon" class="weather-icon">🌤️</div>
+
+        <div class="current-temperature">
+          <span id="currentTemp">--</span><span class="degree">℃</span>
+        </div>
+      </div>
+
+      <div class="high-low">
+        <span class="high-temp">
+          ↑ <span id="maxTemp">--</span>℃
+        </span>
+
+        <span class="low-temp">
+          ↓ <span id="minTemp">--</span>℃
+        </span>
+      </div>
+
+      <div class="weather-location">
+        📍 山形市
+      </div>
+
+      <div class="weather-details">
+        <div>😊 体感 <span id="feelsLike">--</span>℃</div>
+        <div>💧 湿度 <span id="humidity">--</span>%</div>
+        <div>☔ 降水 <span id="rainChance">--</span>%</div>
+      </div>
+
+    </div>
+
+
+
+    <div class="divider"></div>
+<section class="home-section">
+  <div class="home-section-heading">
+    <span class="home-section-label">TODAY</span>
+    <span class="home-section-sub">よく使うもの</span>
+  </div>
+  <div class="home-main-grid">
+    <a href="routine.html" class="home-main-card">
+      <span class="home-card-icon">🚗</span>
+      <span class="home-card-text">
+        <strong>通勤ルーティン</strong>
+        <small>朝のワンポチ</small>
+      </span>
+    </a>
+    <a href="shops.html" class="home-main-card">
+      <span class="home-card-icon">📍</span>
+      <span class="home-card-text">
+        <strong>行きつけ帖</strong>
+        <small>営業時間・定休日</small>
+      </span>
+    </a>
+  </div>
+</section>
+<section class="home-section">
+  <div class="home-section-heading">
+    <span class="home-section-label">MY LAB</span>
+    <span class="home-section-sub">日々のあれこれ</span>
+  </div>
+  <div class="home-app-grid">
+    <a href="cooking.html" class="home-app-card">
+      <span class="home-app-icon">🍳</span>
+      <strong>みもレシピ</strong>
+      <small>作れそうなもの何？</small>
+    </a>
+    <a href="ff14.html" class="home-app-card">
+      <span class="home-app-icon">🎮</span>
+      <strong>FF14</strong>
+      <small>進捗・日課・メモ</small>
+    </a>
+    <a href="cozy.html" class="home-app-card">
+      <span class="home-app-icon">🌸</span>
+      <strong>Cozy Corner 🔒</strong>
+      <small>自分だけの隠れ家</small>
+    </a>
+    <a href="video-library.html" class="home-app-card">
+      <span class="home-app-icon">🚀</span>
+      <strong>ライブラリ</strong>
+      <small>この界隈にいること</small>
+    </a>
+  </div>
+</section>
+<section class="home-section home-tools">
+  <div class="home-section-heading">
+    <span class="home-section-label">TOOLS</span>
+  </div>
+  <a href="colorbook.html" class="home-tool-link">
+    <span>🎨 Color Lab</span>
+    <span>›</span>
+  </a>
+</section>
+  </main>
+  <script src="app.js"></script>
+</body>
+
+</html>

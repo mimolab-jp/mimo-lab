@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7fa">
+  <title>ごはん｜みもLAB</title>
+
+  <!-- 既存のみもLAB共通CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- このページ専用CSS -->
+  <link rel="stylesheet" href="css/cooking.css">
+
+  <script src="js/cooking.js" defer></script>
+</head>
+
+<body>
+  <main class="cooking-page">
+
+    <a href="index.html" class="back-home">
+      ← ホームに戻る
+    </a>
+    <section class="cooking-hero">
+      <p class="cooking-eyebrow">MIMO LAB KITCHEN</p>
+      <h1>🍳 みもレシピ</h1>
+      <p class="cooking-description">
+        野菜を使った副菜係、みもさん専用時短レシピ帳。
+      </p>
+    </section>
+    <section class="today-menu" aria-labelledby="today-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">TODAY'S MENU</p>
+          <h2 id="today-title">今日のおすすめ</h2>
+        </div>
+        <button type="button" class="shuffle-button" id="shuffle-button">
+          🎲 ほかの献立
+        </button>
+      </div>
+      <article class="featured-recipe">
+        <div class="recipe-icon" aria-hidden="true">🍗</div>
+        <div class="recipe-content">
+          <div class="recipe-tags">
+            <span>🤖 ホットクック</span>
+            <span>🛒 業スー</span>
+            <span>⚡ 作業5分</span>
+          </div>
+          <h3>照り焼きチキン</h3>
+          <p class="recipe-summary">
+            鶏もも肉と焼肉のたれを入れて、あとはおまかせ。
+          </p>
+          <div class="recipe-actions">
+            <button type="button" class="primary-button">
+              レシピを見る
+            </button>
+            <button type="button" class="favorite-button" aria-label="お気に入りに追加">
+              ♡
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="recipe-search" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">FIND A RECIPE</p>
+          <h2 id="search-title">どんなごはんにする？</h2>
+        </div>
+      </div>
+
+      <div class="recipe-filter-group">
+        <label class="recipe-filter-label" for="recipe-keyword">料理名・材料から探す</label>
+        <input id="recipe-keyword" class="recipe-search-input" type="search"
+          placeholder="例：鶏むね、きゅうり、ナムル" autocomplete="off">
+      </div>
+
+      <div class="recipe-filter-group">
+        <p class="recipe-filter-label">料理の種類</p>
+        <div class="filter-buttons" id="meal-type-filters" aria-label="料理区分の絞り込み">
+          <button type="button" data-meal-type="" class="is-active" aria-pressed="true">すべて</button>
+          <button type="button" data-meal-type="主菜" aria-pressed="false">🍖 主菜</button>
+          <button type="button" data-meal-type="副菜" aria-pressed="false">🥦 副菜</button>
+          <button type="button" data-meal-type="汁物" aria-pressed="false">🥣 汁物</button>
+          <button type="button" data-meal-type="下ごしらえ" aria-pressed="false">🔪 下ごしらえ</button>
+          <button type="button" data-meal-type="その他" aria-pressed="false">🍳 その他</button>
+        </div>
+      </div>
+
+      <div class="recipe-filter-group">
+        <p class="recipe-filter-label">食材から探す</p>
+        <p class="recipe-filter-help">複数選ぶと、すべての食材を使うレシピを探します。</p>
+        <div class="filter-buttons" id="ingredient-filters" aria-label="食材の絞り込み">
+          <button type="button" data-ingredient="鶏肉" aria-pressed="false">🐔 鶏肉</button>
+          <button type="button" data-ingredient="豚肉" aria-pressed="false">🐷 豚肉</button>
+          <button type="button" data-ingredient="牛肉" aria-pressed="false">🥩 牛肉</button>
+          <button type="button" data-ingredient="魚" aria-pressed="false">🐟 魚</button>
+          <button type="button" data-ingredient="卵" aria-pressed="false">🥚 卵</button>
+          <button type="button" data-ingredient="豆腐" aria-pressed="false">⬜ 豆腐</button>
+          <button type="button" data-ingredient="きゅうり" aria-pressed="false">🥒 きゅうり</button>
+          <button type="button" data-ingredient="もやし" aria-pressed="false">🌱 もやし</button>
+          <button type="button" data-ingredient="なす" aria-pressed="false">🍆 なす</button>
+          <button type="button" data-ingredient="キャベツ" aria-pressed="false">🥬 キャベツ</button>
+          <button type="button" data-ingredient="じゃがいも" aria-pressed="false">🥔 じゃがいも</button>
+        </div>
+      </div>
+
+      <div class="recipe-filter-group">
+        <p class="recipe-filter-label">こだわり条件</p>
+        <div class="filter-buttons" id="extra-filters" aria-label="こだわり条件の絞り込み">
+          <button type="button" data-filter="favorite" aria-pressed="false">♡ お気に入り</button>
+          <button type="button" data-filter="meat" aria-pressed="false">🥩 肉</button>
+          <button type="button" data-filter="noodle" aria-pressed="false">🍜 麺</button>
+          <button type="button" data-filter="rice" aria-pressed="false">🍛 カレー・丼</button>
+          <button type="button" data-filter="hotcook" aria-pressed="false">🤖 ホットクック</button>
+          <button type="button" data-filter="quick" aria-pressed="false">⚡ 10分以内</button>
+          <button type="button" data-filter="gyomu" aria-pressed="false">🛒 業スー</button>
+          <button type="button" data-filter="backpain" aria-pressed="false">🪑 腰痛の日OK</button>
+        </div>
+      </div>
+      <div class="recipe-search-tools">
+        <span class="recipe-result-count" id="recipe-result-count" aria-live="polite"></span>
+        <button type="button" class="recipe-filter-clear" id="recipe-filter-clear">条件をクリア</button>
+      </div>
+    </section>
+    <section class="recipe-list" aria-labelledby="recipe-list-title">
+      <div class="section-heading">
+  <div>
+    <p class="section-label">RECIPE BOOK</p>
+    <h2 id="recipe-list-title">登録したレシピ</h2>
+  </div>
+
+  <button
+    type="button"
+    class="add-recipe-button"
+    id="add-recipe-button"
+  >
+    ＋ レシピを追加
+  </button>
+</div>
+      <div id="recipe-container" class="recipe-grid">
+        <p class="empty-message">
+          ここにデータベースのレシピが並びます。
+        </p>
+      </div>
+    </section>
+    <div class="recipe-add-modal" id="recipe-add-modal" hidden>
+  <div
+    class="recipe-add-modal-backdrop"
+    data-close-add-modal="true"
+  ></div>
+
+  <section
+    class="recipe-add-modal-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recipe-add-modal-title"
+  >
+    <div class="recipe-add-modal-header">
+      <div>
+        <p class="section-label">ADD RECIPE</p>
+        <h2 id="recipe-add-modal-title">レシピを追加</h2>
+      </div>
+
+      <button
+        type="button"
+        class="recipe-add-modal-close"
+        data-close-add-modal="true"
+        aria-label="閉じる"
+      >
+        ×
+      </button>
+    </div>
+
+    <form id="recipe-add-form" class="recipe-add-form">
+      <label class="form-field">
+        <span>料理名</span>
+        <input
+          type="text"
+          name="title"
+          required
+          placeholder="鶏ももとズッキーニのチーズ焼き"
+        >
+      </label>
+
+      <label class="form-field">
+        <span>カテゴリ</span>
+        <select name="category">
+          <option value="肉">🥩 肉</option>
+          <option value="麺">🍜 麺</option>
+          <option value="カレー・丼">🍛 カレー・丼</option>
+          <option value="副菜">🥦 副菜</option>
+          <option value="汁物">🥣 汁物</option>
+          <option value="その他">🍳 その他</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        <span>料理区分</span>
+        <select name="mealType">
+          <option value="主菜">🍖 主菜</option>
+          <option value="副菜">🥦 副菜</option>
+          <option value="汁物">🥣 汁物</option>
+          <option value="下ごしらえ">🔪 下ごしらえ</option>
+          <option value="その他">🍳 その他</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        <span>主な食材（カンマ区切り）</span>
+        <input type="text" name="mainIngredients" placeholder="鶏肉, きゅうり">
+      </label>
+
+      <label class="form-field">
+        <span>関連レシピID（カンマ区切り・任意）</span>
+        <input type="text" name="relatedRecipeIds" placeholder="recipe-..., recipe-...">
+      </label>
+
+      <label class="form-field">
+        <span>料理写真のURL（任意）</span>
+        <input type="text" name="image" placeholder="images/cooking/example.webp">
+      </label>
+
+      <label class="form-field">
+        <span>ひとこと説明</span>
+        <input
+          type="text"
+          name="summary"
+          placeholder="切って焼くだけ。チーズでだいたい勝てる。"
+        >
+      </label>
+
+      <label class="form-field">
+        <span>材料</span>
+        <textarea
+          name="ingredients"
+          rows="6"
+          required
+          placeholder="鶏もも肉 1枚&#10;ズッキーニ 1本&#10;シュレッドチーズ 適量"
+        ></textarea>
+      </label>
+
+      <label class="form-field">
+        <span>作り方</span>
+        <textarea
+          name="steps"
+          rows="7"
+          required
+          placeholder="鶏もも肉を切る&#10;ズッキーニと一緒に焼く&#10;チーズをのせて蒸し焼きにする"
+        ></textarea>
+      </label>
+
+      <div class="form-row">
+        <label class="form-field">
+          <span>作業時間</span>
+          <input
+            type="number"
+            name="workTime"
+            min="0"
+            inputmode="numeric"
+            placeholder="10"
+          >
+        </label>
+
+        <label class="form-field">
+          <span>おまかせ時間</span>
+          <input
+            type="number"
+            name="leaveTime"
+            min="0"
+            inputmode="numeric"
+            placeholder="5"
+          >
+        </label>
+      </div>
+
+      <label class="form-field">
+        <span>調理器具</span>
+        <input
+          type="text"
+          name="tool"
+          placeholder="フライパン、ホットクックなど"
+        >
+      </label>
+
+      <label class="form-field">
+        <span>タグ</span>
+        <input
+          type="text"
+          name="tags"
+          placeholder="10分以内, 野菜, ごちそう"
+        >
+      </label>
+
+      <label class="form-field">
+        <span>参考ページURL</span>
+        <input
+          type="url"
+          name="sourceUrl"
+          placeholder="https://..."
+        >
+      </label>
+
+      <div class="recipe-add-checks">
+        <label>
+          <input type="checkbox" name="gyomu">
+          業スー食材
+        </label>
+
+        <label>
+          <input type="checkbox" name="backPainOk">
+          腰が痛い日OK
+        </label>
+      </div>
+
+      <p
+        id="recipe-add-message"
+        class="recipe-add-message"
+        aria-live="polite"
+      ></p>
+
+      <div class="recipe-add-actions">
+        <button
+          type="button"
+          class="secondary-button"
+          data-close-add-modal="true"
+        >
+          キャンセル
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+          id="recipe-add-submit"
+        >
+          レシピを登録
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+  </main>
+</body>
+
+</html>
